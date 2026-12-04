@@ -1,0 +1,321 @@
+{
+ "_note": "Условные портфели, на которых движок до правки нарушал Б1 (группа выше «лимит + 1 %» после сделок, срезаемые бумаги есть, среза нет — срез по лимиту не пересчитывался после урезания парной докупки) и Б2 (пол класса не правил не-лимитную часть среза у бумаги со срезом по лимиту). Найдены перебором аудитора (генератор audit props.gen) против кода до правки; данных владельца нет. parity — портфель №518 перебора аудитора (зерно 31337, без лимитов, лот 13,7 ₽): Python и JS расходились на один лот во втором проходе (порядок вычитания докупок и floor без допуска на точной границе лота).",
+ "b1": [
+  {
+   "papers": [
+    {
+     "t": "T00",
+     "rub": 329410.0,
+     "plan": 26.18,
+     "price": 1.0,
+     "lot": 10,
+     "word": "BALANCE",
+     "closed": false
+    },
+    {
+     "t": "T01",
+     "rub": 1320000.0,
+     "plan": 26.18,
+     "price": 1500.0,
+     "lot": 1,
+     "word": "BALANCE",
+     "closed": true
+    },
+    {
+     "t": "T02",
+     "rub": 590000.0,
+     "plan": 17.45,
+     "price": 100.0,
+     "lot": 100,
+     "word": "BALANCE",
+     "closed": false
+    },
+    {
+     "t": "T03",
+     "rub": 858000.0,
+     "plan": 26.18,
+     "price": 6000.0,
+     "lot": 1,
+     "word": "KEEP",
+     "closed": true
+    }
+   ],
+   "cls": 0.5,
+   "cash": 321010.9657749276,
+   "bonds": 3001798.3497236236,
+   "lim": {
+    "default_issuer_limit_pct": 35.0,
+    "issuer_groups": {
+     "GRP": [
+      "T00",
+      "T01"
+     ]
+    },
+    "issuer_exceptions": {
+     "g": {
+      "issuer": "GRP",
+      "limit_pct": 45.0,
+      "review_date": "2027-12-31"
+     }
+    }
+   },
+   "corr": 3.0
+  },
+  {
+   "papers": [
+    {
+     "t": "T00",
+     "rub": 616769.0,
+     "plan": 50.0,
+     "price": 1.0,
+     "lot": 1,
+     "word": "BALANCE",
+     "closed": false
+    },
+    {
+     "t": "T01",
+     "rub": 213900.0,
+     "plan": null,
+     "price": 100.0,
+     "lot": 1,
+     "word": "KEEP",
+     "closed": true
+    },
+    {
+     "t": "T02",
+     "rub": 831000.0,
+     "plan": 16.67,
+     "price": 1500.0,
+     "lot": 1,
+     "word": "BALANCE",
+     "closed": false
+    },
+    {
+     "t": "T03",
+     "rub": 551600.0,
+     "plan": 16.67,
+     "price": 100.0,
+     "lot": 1,
+     "word": "KEEP",
+     "closed": false
+    }
+   ],
+   "cls": 0.5,
+   "cash": 350853.8288414691,
+   "bonds": 1821550.0316768943,
+   "lim": {
+    "default_issuer_limit_pct": 35.0,
+    "issuer_groups": {
+     "GRP": [
+      "T00",
+      "T01"
+     ]
+    },
+    "issuer_exceptions": {
+     "g": {
+      "issuer": "GRP",
+      "limit_pct": 45.0,
+      "review_date": "2027-12-31"
+     }
+    }
+   },
+   "corr": 1.0
+  }
+ ],
+ "b2": [
+  {
+   "papers": [
+    {
+     "t": "T00",
+     "rub": 1072847.0,
+     "plan": 25.97,
+     "price": 13.7,
+     "lot": 10,
+     "word": "BALANCE",
+     "closed": false
+    },
+    {
+     "t": "T01",
+     "rub": 0.0,
+     "plan": 2.6,
+     "price": 1500.0,
+     "lot": 1,
+     "word": "BALANCE",
+     "closed": true
+    },
+    {
+     "t": "T02",
+     "rub": 487007.6,
+     "plan": 25.97,
+     "price": 13.7,
+     "lot": 1,
+     "word": "BUY",
+     "closed": false
+    },
+    {
+     "t": "T03",
+     "rub": 772000.0,
+     "plan": 25.97,
+     "price": 100.0,
+     "lot": 10,
+     "word": "SELL",
+     "closed": true
+    },
+    {
+     "t": "T04",
+     "rub": 515120.0,
+     "plan": 19.48,
+     "price": 13.7,
+     "lot": 100,
+     "word": "SELL",
+     "closed": false
+    },
+    {
+     "t": "T05",
+     "rub": 6000.0,
+     "plan": 0.0,
+     "price": 6000.0,
+     "lot": 1,
+     "word": "BALANCE",
+     "closed": false
+    }
+   ],
+   "cls": 0.5,
+   "cash": 0.0,
+   "bonds": 1551041.710784865,
+   "lim": {
+    "default_issuer_limit_pct": 100.0,
+    "issuer_groups": {
+     "GRP": [
+      "T00",
+      "T01"
+     ]
+    },
+    "issuer_exceptions": {
+     "g": {
+      "issuer": "GRP",
+      "limit_pct": 20.0,
+      "review_date": "2027-12-31"
+     }
+    }
+   },
+   "corr": 2.0
+  },
+  {
+   "papers": [
+    {
+     "t": "T00",
+     "rub": 1356000.0,
+     "plan": 30.0,
+     "price": 6000.0,
+     "lot": 1,
+     "word": "BALANCE",
+     "closed": true
+    },
+    {
+     "t": "T01",
+     "rub": 169625.0,
+     "plan": 10.0,
+     "price": 287.5,
+     "lot": 10,
+     "word": "BUY",
+     "closed": false
+    }
+   ],
+   "cls": 0.3,
+   "cash": 343217.15787940734,
+   "bonds": 4995500.999708739,
+   "lim": {
+    "default_issuer_limit_pct": 35.0,
+    "issuer_groups": {
+     "GRP": [
+      "T00",
+      "T01"
+     ]
+    },
+    "issuer_exceptions": {
+     "g": {
+      "issuer": "GRP",
+      "limit_pct": 20.0,
+      "review_date": "2027-12-31"
+     }
+    }
+   },
+   "corr": 1.0
+  }
+ ],
+ "parity": [
+  {
+   "papers": [
+    {
+     "t": "T00",
+     "rub": 88502.0,
+     "plan": 29.85,
+     "price": 13.7,
+     "lot": 10,
+     "word": "BALANCE",
+     "closed": false
+    },
+    {
+     "t": "T01",
+     "rub": 957630.0,
+     "plan": 29.85,
+     "price": 13.7,
+     "lot": 100,
+     "word": "BALANCE",
+     "closed": true
+    },
+    {
+     "t": "T02",
+     "rub": 0.0,
+     "plan": 0.0,
+     "price": 6000.0,
+     "lot": 1,
+     "word": "BALANCE",
+     "closed": false
+    },
+    {
+     "t": "T03",
+     "rub": 0.0,
+     "plan": 0.0,
+     "price": 287.5,
+     "lot": 10,
+     "word": "BALANCE",
+     "closed": false
+    },
+    {
+     "t": "T04",
+     "rub": 0.0,
+     "plan": 0.0,
+     "price": 100.0,
+     "lot": 1,
+     "word": "SELL",
+     "closed": false
+    },
+    {
+     "t": "T05",
+     "rub": 717469.0,
+     "plan": 29.85,
+     "price": 13.7,
+     "lot": 1,
+     "word": "BALANCE",
+     "closed": false
+    },
+    {
+     "t": "T06",
+     "rub": 172500.0,
+     "plan": 7.46,
+     "price": 287.5,
+     "lot": 100,
+     "word": "BALANCE",
+     "closed": true
+    }
+   ],
+   "cls": 0.25,
+   "cash": 113119.17542742185,
+   "bonds": 9262697.367314763,
+   "lim": null,
+   "corr": 2.0
+  }
+ ]
+}
