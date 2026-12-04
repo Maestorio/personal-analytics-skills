@@ -1,0 +1,27 @@
+# Закрытый список секторных групп стресса: ключ -> подпись (одна на все прогоны) и
+# фонды -> группа. Читает compute_derived_fields.py. Бумага вне списка в разбивку не попадает:
+# блоки по секторам не считаются, пока ключ или фонд не добавлены сюда.
+groups:
+  banks_finance: Банки и финансы
+  bond_funds: Облигационные фонды
+  bonds_fx: Облигации валютные
+  bonds_rub: Облигации в рублях
+  consumer: Потребительский сектор
+  funds_equity: Фонды акций
+  funds_gold: Золото (фонд)
+  funds_real_estate: Фонды недвижимости
+  gold_miners: Золотодобыча
+  it_telecom: IT и телеком
+  metals_mining: Металлы и добыча
+  money_market: Денежный рынок
+  oil_gas: Нефтегаз
+  real_estate: Недвижимость
+  utilities: Электроэнергетика
+funds:
+  FUND2: funds_gold
+  FUND3: bond_funds
+  FUND4: bond_funds
+  REIT1: funds_real_estate
+  FUND1: funds_equity
+  TMON: money_market
+  TPAY: money_market

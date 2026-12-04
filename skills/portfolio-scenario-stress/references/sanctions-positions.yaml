@@ -1,0 +1,48 @@
+# sanctions-positions.yaml — значения `sanctions_position` (вымышленные бумаги: пример формата)
+#
+# Единственный источник ЧИСЕЛ. `as_of` — дата, на которую значения соответствовали санкционному статусу.
+# От неё считается устаревание: check_position_freshness.py читает эту дату и список тикеров.
+# Пересматривать по рубрике, а не на глаз.
+
+schema_version: 1
+as_of: 2030-01-01
+rubric: docs/investment/portfolio/sanctions-position-rubric.md
+snapshot_basis: portfolio-2030-01-01.json
+# Порог устаревания в днях: дольше — прогон стресса потребует проверки событий.
+stale_after_days: 45
+
+# confidence: high | medium | low — насколько уверены в юридическом статусе.
+positions:
+  # ── под блокирующими мерами ──
+  AAAA:
+    position: 0.88
+    confidence: high
+    basis: "блокирующие меры нескольких юрисдикций против компании"
+  AAAAP:
+    position: 0.88
+    confidence: high
+    basis: "привилегированные той же компании, статус общий"
+  BBBB:
+    position: 0.72
+    confidence: medium
+    basis: "блокирующие меры одной юрисдикции"
+
+  # ── косвенная экспозиция ──
+  CCCC:
+    position: 0.42
+    confidence: medium
+    basis: "прямых блокирующих мер нет, задеты расчёты с контрагентами"
+  DDDD:
+    position: 0.18
+    confidence: medium
+    basis: "косвенная экспозиция через контрагентов"
+
+  # ── без прямой экспозиции ──
+  EEEE: {position: 0.08, confidence: medium, basis: "мер против компании нет"}
+  REIT1: {position: 0.06, confidence: medium, basis: "фонд без прямой экспозиции (пример)"}
+
+# Позиция НЕ задаётся: облигации (β выводится формулой) и фонды денежного рынка.
+not_applicable:
+  reason_bonds: "β = −duration × Δspread/100, влияние в долях п.п."
+  reason_money_market: "движок использует betas_for_money_market(), priors не читает"
+

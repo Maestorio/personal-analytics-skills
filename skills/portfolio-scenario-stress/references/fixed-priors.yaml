@@ -1,0 +1,12 @@
+# fixed-priors.yaml — бумаги, чувствительность которых задана решением владельца и не назначается моделью
+# (вымышленная бумага: пример формата). Читает stress_build.py: запись сильнее --priors и переноса из прошлого стресса.
+# Нужны все 7 канонических факторов; sector_group — ключ references/sector-groups.yaml, фонд там же в `funds`.
+
+schema_version: 1
+fixed:
+  FUND1:
+    factor_betas: {sanctions: -0.07, geopol: -0.04, cbr_rate: -0.11, usdrub: 0.06, cnyrub: 0.03, brent: 0.09, xauusd: 0.02}
+    factor_betas_method: "фиксированная оценка владельца: фонд акций без рыночной истории (пример)"
+    asset_type: fund_equity
+    sector_group: funds_equity
+    note: "вымышленный фонд: значения — пример формата"
